@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Syllabus Scheduler</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Syllabus Scheduler</h1>
+        <p class="sub">Add assignments, sort by due date, and see what’s coming this week.</p>
+      </div>
+      <div class="header-actions">
+        <button id="exportCsvBtn" class="btn secondary">Export CSV</button>
+        <button id="clearAllBtn" class="btn danger">Clear All</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Add Assignment</h2>
+      <form id="assignmentForm" class="form">
+        <div class="row">
+          <label>
+            Assignment
+            <input id="title" type="text" placeholder="e.g., ENTR Paper Draft" required maxlength="80"/>
+          </label>
+          <label>
+            Class
+            <input id="course" type="text" placeholder="e.g., ENTR 40143" maxlength="40"/>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Due date
+            <input id="dueDate" type="date" required />
+          </label>
+          <label>
+            Priority
+            <select id="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Notes (optional)
+          <textarea id="notes" placeholder="Any details you want to remember…" maxlength="200"></textarea>
+        </label>
+
+        <div class="row actions">
+          <button class="btn primary" type="submit">Add</button>
+          <button id="resetBtn" class="btn secondary" type="button">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <div class="card-header">
+          <h2>Next 7 Days</h2>
+          <div class="chip" id="next7Count">0</div>
+        </div>
+        <div id="next7List" class="list empty">No upcoming deadlines.</div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>All Assignments</h2>
+          <div class="controls">
+            <input id="search" type="text" placeholder="Search…"/>
+            <select id="sort">
+              <option value="dueAsc" selected>Due date (soonest)</option>
+              <option value="dueDesc">Due date (latest)</option>
+              <option value="priorityDesc">Priority (high → low)</option>
+              <option value="courseAsc">Class (A → Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="allList" class="list empty">Add your first assignment above.</div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>Saved locally in your browser • Works great on GitHub Pages</span>
+    </footer>
+  </div>
+
+  <dialog id="editDialog" class="dialog">
+    <form method="dialog" class="dialog-inner" id="editForm">
+      <h3>Edit Assignment</h3>
+
+      <input type="hidden" id="editId" />
+
+      <label>
+        Assignment
+        <input id="editTitle" type="text" required maxlength="80" />
+      </label>
+
+      <label>
+        Class
+        <input id="editCourse" type="text" maxlength="40" />
+      </label>
+
+      <div class="row">
+        <label>
+          Due date
+          <input id="editDueDate" type="date" required />
+        </label>
+        <label>
+          Priority
+          <select id="editPriority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Notes
+        <textarea id="editNotes" maxlength="200"></textarea>
+      </label>
+
+      <div class="row actions">
+        <button class="btn primary" value="default" type="submit">Save</button>
+        <button class="btn secondary" value="cancel" type="button" id="cancelEditBtn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
